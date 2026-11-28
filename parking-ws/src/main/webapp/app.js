@@ -35,11 +35,11 @@ function connectWebSocket() {
     const host = window.location.host; // e.g. localhost:8081
     const wsUrl = `${protocol}//${host}/parking-ws/ws/parking`;
 
-    updateStatus(false, 'Conectando...');
+    updateStatus(false, 'Connecting...');
     socket = new WebSocket(wsUrl);
 
     socket.onopen = () => {
-        updateStatus(true, 'Conectado');
+        updateStatus(true, 'Connected');
         hideError();
 
         // Send SELECT_ZONE action immediately upon connecting
@@ -64,7 +64,7 @@ function connectWebSocket() {
     };
 
     socket.onclose = () => {
-        updateStatus(false, 'Desconectado (Reconectando en 3s...)');
+        updateStatus(false, 'Disconnected (Reconnecting in 3s...)');
         setTimeout(() => {
             if (currentZone) {
                 connectWebSocket();
@@ -74,7 +74,7 @@ function connectWebSocket() {
 
     socket.onerror = (error) => {
         console.error('WebSocket Error:', error);
-        showError('Error en la conexión con el servidor WebSocket.');
+        showError('Error connecting to the WebSocket server.');
     };
 }
 
@@ -90,7 +90,7 @@ function handleServerMessage(data) {
 function renderCatalog(catalog) {
     catalogList.innerHTML = '';
     if (catalog.length === 0) {
-        catalogList.innerHTML = '<p class="empty-text">No hay aparcamientos registrados en esta zona.</p>';
+        catalogList.innerHTML = '<p class="empty-text">No parking lots registered in this zone.</p>';
         return;
     }
 
@@ -101,13 +101,13 @@ function renderCatalog(catalog) {
         div.innerHTML = `
             <div class="item-info">
                 <h4>${escapeHtml(item.name)}</h4>
-                <div class="meta">Capacidad total: <strong>${item.totalCapacity}</strong> plazas</div>
-                ${item.tracked ? '<span class="tag-tracked">✓ En seguimiento</span>' : ''}
+                <div class="meta">Total capacity: <strong>${item.totalCapacity}</strong> spaces</div>
+                ${item.tracked ? '<span class="tag-tracked">✓ Tracking</span>' : ''}
             </div>
             <div>
                 ${item.tracked 
-                    ? `<button class="btn btn-secondary btn-sm" onclick="sendUntrack('${item.id}')">Retirar</button>`
-                    : `<button class="btn btn-primary btn-sm" onclick="sendTrack('${item.id}')">+ Seguir</button>`
+                    ? `<button class="btn btn-secondary btn-sm" onclick="sendUntrack('${item.id}')">Untrack</button>`
+                    : `<button class="btn btn-primary btn-sm" onclick="sendTrack('${item.id}')">+ Track</button>`
                 }
             </div>
         `;
@@ -117,10 +117,10 @@ function renderCatalog(catalog) {
 
 function renderTrackedPanel(trackedList) {
     trackedPanelList.innerHTML = '';
-    trackedCountBadge.textContent = `${trackedList.length} en seguimiento`;
+    trackedCountBadge.textContent = `${trackedList.length} tracking`;
 
     if (trackedList.length === 0) {
-        trackedPanelList.innerHTML = '<p class="empty-text">Ningún aparcamiento en seguimiento. Añada uno desde el catálogo para comenzar.</p>';
+        trackedPanelList.innerHTML = '<p class="empty-text">No parking lots currently tracked. Add one from the catalog to start tracking.</p>';
         return;
     }
 
@@ -138,18 +138,18 @@ function renderTrackedPanel(trackedList) {
                     <h3>${escapeHtml(item.name)}</h3>
                     <span class="subtitle">ID: ${item.id}</span>
                 </div>
-                <button class="btn btn-danger btn-sm" onclick="sendUntrack('${item.id}')">Retirar</button>
+                <button class="btn btn-danger btn-sm" onclick="sendUntrack('${item.id}')">Untrack</button>
             </div>
             <div class="availability-display">
                 <span class="avail-number">${item.availableSpaces}</span>
-                <span class="avail-label">/ ${item.totalCapacity} plazas disponibles (${percentage}%)</span>
+                <span class="avail-label">/ ${item.totalCapacity} spaces available (${percentage}%)</span>
             </div>
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill ${colorClass}" style="width: ${percentage}%"></div>
             </div>
             <div class="timestamp">
-                <span>🕒 Última actualización:</span>
-                <strong>${item.lastUpdated || 'Pendiente'}</strong>
+                <span>🕒 Last updated:</span>
+                <strong>${item.lastUpdated || 'Pending'}</strong>
             </div>
         `;
         trackedPanelList.appendChild(div);
