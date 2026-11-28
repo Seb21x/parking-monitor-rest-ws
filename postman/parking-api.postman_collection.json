@@ -1,0 +1,151 @@
+{
+	"info": {
+		"_postman_id": "c1f7a012-78d1-4b72-9b2e-9d2e1f4b8901",
+		"name": "Parking Monitor REST API",
+		"description": "Postman collection for testing the Parking Monitor REST Service (Assignment 2 - WebSockets + REST API)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/parking-rest/api",
+			"type": "string"
+		},
+		{
+			"key": "apiKey",
+			"value": "secret-parking-token-2026",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Get Full Catalog",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "{{apiKey}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/parkings",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings"]
+				},
+				"description": "Returns full catalog of all parking lots in JSON format."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Get Parkings by Zone (ZONE_CENTER)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "{{apiKey}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/parkings?zone=ZONE_CENTER",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings"],
+					"query": [
+						{
+							"key": "zone",
+							"value": "ZONE_CENTER"
+						}
+					]
+				},
+				"description": "Filters parking lots by zone."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Get Specific Parking (p-1)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "{{apiKey}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/parkings/p-1",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings", "p-1"]
+				},
+				"description": "Returns details of parking p-1."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Register Parking (POST)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-API-Key",
+						"value": "{{apiKey}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Airport Terminal 1 Parking\",\n    \"zone\": \"ZONE_NORTH\",\n    \"totalCapacity\": 200\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/parkings",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings"]
+				},
+				"description": "Creates a new parking lot. Initially all spaces are available."
+			},
+			"response": []
+		},
+		{
+			"name": "5. Delete Parking (DELETE p-1)",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "{{apiKey}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/parkings/p-1",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings", "p-1"]
+				},
+				"description": "Deletes an existing parking lot by ID."
+			},
+			"response": []
+		},
+		{
+			"name": "6. Test Unauthorized (Missing API Key)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/parkings",
+					"host": ["{{baseUrl}}"],
+					"path": ["parkings"]
+				},
+				"description": "Expected status 401 Unauthorized."
+			},
+			"response": []
+		}
+	]
+}

@@ -50,18 +50,13 @@ public class RestSyncScheduler {
         }
     }
 
-    /**
-     * Requirement 3.3:
-     * "La información de los aparcamientos se obtendrá mediante consultas periódicas al servicio REST...
-     * El número de consultas periódicas realizadas al servicio REST no deberá aumentar por el mero
-     * hecho de que se conecten más usuarios a un mismo panel de seguimiento."
-     */
     private void pollRestService() {
         try {
             List<ParkingDTO> latestParkings = restClient.fetchAllParkings();
             if (!latestParkings.isEmpty()) {
                 stateManager.updateCatalog(latestParkings);
-                // Broadcast updated availability to all active WebSocket sessions in their respective zones
+                // Broadcast updated availability to all active WebSocket sessions in their
+                // respective zones
                 ParkingWebSocketEndpoint.broadcastPeriodicUpdates();
             }
         } catch (Exception e) {

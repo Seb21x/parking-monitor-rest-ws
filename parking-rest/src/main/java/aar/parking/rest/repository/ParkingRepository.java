@@ -24,13 +24,9 @@ public class ParkingRepository {
     }
 
     private void seedInitialData() {
-        // Predefined test zones: minimum 2 zones with 3 parking lots each
-        // Zone: ZONE_CENTER
         save(new Parking("p-1", "Plaza Mayor Parking", "ZONE_CENTER", 120));
         save(new Parking("p-2", "Gran Via Parking", "ZONE_CENTER", 80));
         save(new Parking("p-3", "Puerta del Sol Parking", "ZONE_CENTER", 100));
-
-        // Zone: ZONE_NORTH
         save(new Parking("p-4", "Chamartin Station Parking", "ZONE_NORTH", 150));
         save(new Parking("p-5", "La Paz Hospital Parking", "ZONE_NORTH", 90));
         save(new Parking("p-6", "Plaza Castilla Parking", "ZONE_NORTH", 110));
@@ -73,10 +69,9 @@ public class ParkingRepository {
     }
 
     private String normalizeZone(String zone) {
-        if (zone == null) return "";
+        if (zone == null)
+            return "";
         String upper = zone.trim().toUpperCase();
-        if ("ZONA_CENTRO".equals(upper)) return "ZONE_CENTER";
-        if ("ZONA_NORTE".equals(upper)) return "ZONE_NORTH";
         return upper;
     }
 }

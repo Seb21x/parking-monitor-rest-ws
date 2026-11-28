@@ -30,10 +30,6 @@ public class RestClientService {
         return INSTANCE;
     }
 
-    /**
-     * Requirement 3.3: Queries REST service with preconfigured token header.
-     * The token is kept strictly on the backend and never exposed to clients.
-     */
     public List<ParkingDTO> fetchAllParkings() {
         try {
             String baseUrl = AppConfig.getRestApiUrl();
@@ -53,9 +49,11 @@ public class RestClientService {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() == 200) {
-                return objectMapper.readValue(response.body(), new TypeReference<List<ParkingDTO>>() {});
+                return objectMapper.readValue(response.body(), new TypeReference<List<ParkingDTO>>() {
+                });
             } else {
-                System.err.println("[RestClientService] REST API error: Status " + response.statusCode() + " - " + response.body());
+                System.err.println("[RestClientService] REST API error: Status " + response.statusCode() + " - "
+                        + response.body());
             }
         } catch (Exception e) {
             System.err.println("[RestClientService] Failed to query REST service: " + e.getMessage());
