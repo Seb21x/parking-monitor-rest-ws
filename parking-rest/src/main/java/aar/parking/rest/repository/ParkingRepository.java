@@ -24,13 +24,10 @@ public class ParkingRepository {
     }
 
     private void seedInitialData() {
-        // Predefined test zones: minimum 2 zones with 3 parkings each (as required by section 3.1)
-        // Zone: ZONA_CENTRO
         save(new Parking("p-1", "Aparcamiento Plaza Mayor", "ZONA_CENTRO", 120));
         save(new Parking("p-2", "Aparcamiento Gran Vía", "ZONA_CENTRO", 80));
         save(new Parking("p-3", "Aparcamiento Puerta del Sol", "ZONA_CENTRO", 100));
 
-        // Zone: ZONA_NORTE
         save(new Parking("p-4", "Aparcamiento Estación Chamartín", "ZONA_NORTE", 150));
         save(new Parking("p-5", "Aparcamiento Hospital La Paz", "ZONA_NORTE", 90));
         save(new Parking("p-6", "Aparcamiento Plaza Castilla", "ZONA_NORTE", 110));
@@ -41,12 +38,14 @@ public class ParkingRepository {
     }
 
     public Optional<Parking> findById(String id) {
-        if (id == null) return Optional.empty();
+        if (id == null)
+            return Optional.empty();
         return Optional.ofNullable(storage.get(id));
     }
 
     public List<Parking> findByZone(String zone) {
-        if (zone == null) return new ArrayList<>();
+        if (zone == null)
+            return new ArrayList<>();
         return storage.values().stream()
                 .filter(p -> zone.equalsIgnoreCase(p.getZone()))
                 .collect(Collectors.toList());
@@ -61,7 +60,8 @@ public class ParkingRepository {
     }
 
     public boolean deleteById(String id) {
-        if (id == null) return false;
+        if (id == null)
+            return false;
         return storage.remove(id) != null;
     }
 }

@@ -47,13 +47,6 @@ public class AvailabilitySimulator {
         }
     }
 
-    /**
-     * Requirement 2:
-     * "Cada cinco segundos se actualizará la disponibilidad de cada aparcamiento mediante una
-     * variación aleatoria entera entre -5 y +5 plazas, limitando el resultado al intervalo
-     * entre cero y su capacidad total. En cada ciclo se registrará la fecha y hora de la
-     * actualización, aunque el número de plazas no cambie."
-     */
     private void simulateCycle() {
         try {
             List<Parking> parkings = repository.findAll();

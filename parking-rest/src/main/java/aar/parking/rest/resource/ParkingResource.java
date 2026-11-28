@@ -20,9 +20,6 @@ public class ParkingResource {
 
     private final ParkingService parkingService = ParkingService.getInstance();
 
-    /**
-     * Requirement 2: Consultar el catálogo completo (opcionalmente filtrado por zona).
-     */
     @GET
     public Response getAllParkings(@QueryParam("zone") String zone) {
         List<Parking> parkings;
@@ -34,9 +31,6 @@ public class ParkingResource {
         return Response.ok(parkings).build();
     }
 
-    /**
-     * Requirement 2: Consultar la información de un aparcamiento concreto.
-     */
     @GET
     @Path("/{id}")
     public Response getParkingById(@PathParam("id") String id) {
@@ -49,10 +43,6 @@ public class ParkingResource {
         return Response.ok(parkingOpt.get()).build();
     }
 
-    /**
-     * Requirement 2: Registrar un aparcamiento indicando su nombre, zona y capacidad total.
-     * Inicialmente, todas sus plazas estarán disponibles.
-     */
     @POST
     public Response registerParking(ParkingCreateRequest request, @Context UriInfo uriInfo) {
         try {
@@ -70,9 +60,6 @@ public class ParkingResource {
         }
     }
 
-    /**
-     * Requirement 2: Eliminar un aparcamiento existente.
-     */
     @DELETE
     @Path("/{id}")
     public Response deleteParking(@PathParam("id") String id) {
