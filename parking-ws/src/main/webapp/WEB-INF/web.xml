@@ -6,6 +6,10 @@
 
     <display-name>Parking WebSocket Application</display-name>
 
+    <listener>
+        <listener-class>aar.parking.ws.config.AppLifecycleListener</listener-class>
+    </listener>
+
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>

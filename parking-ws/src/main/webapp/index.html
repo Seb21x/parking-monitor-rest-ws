@@ -3,10 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seguimiento de Aparcamientos</title>
+    <title>Seguimiento de Aparcamientos - WebSockets</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Seguimiento de Aparcamientos (WebSocket)</h1>
-    <p>Seleccione una zona para comenzar el seguimiento.</p>
+    <header class="header">
+        <div class="header-content">
+            <h1>Seguimiento de Aparcamientos</h1>
+            <div class="status-badge" id="connectionStatus">
+                <span class="status-dot disconnected"></span>
+                <span id="statusText">Conectando al servidor...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Error notification box -->
+        <div id="errorAlert" class="alert error hidden"></div>
+
+        <!-- 3.1 Pantalla de Selección de Zona -->
+        <section id="zoneSelectionSection" class="card zone-card">
+            <h2>Seleccione su Zona</h2>
+            <p>Para consultar los aparcamientos y participar en el panel compartido en tiempo real, elija su zona:</p>
+            <div class="zone-form">
+                <select id="zoneSelect">
+                    <option value="" disabled selected>-- Elija una zona predefinida --</option>
+                    <option value="ZONA_CENTRO">ZONA_CENTRO (Centro)</option>
+                    <option value="ZONA_NORTE">ZONA_NORTE (Norte)</option>
+                </select>
+                <button id="btnSelectZone" class="btn btn-primary" disabled>Acceder a la Zona</button>
+            </div>
+        </section>
+
+        <!-- 3.2 Panel Principal (Catálogo + Panel de Seguimiento) -->
+        <section id="dashboardSection" class="dashboard-grid hidden">
+            <!-- Barra superior de zona activa -->
+            <div class="zone-header card">
+                <div>
+                    <span class="label">Zona actual:</span>
+                    <strong id="activeZoneLabel" class="zone-title"></strong>
+                </div>
+                <div>
+                    <span class="badge" id="trackedCountBadge">0 en seguimiento</span>
+                    <button id="btnChangeZone" class="btn btn-secondary btn-sm" onclick="location.reload()">Cambiar de zona</button>
+                </div>
+            </div>
+
+            <div class="dashboard-columns">
+                <!-- Columna Izquierda: Catálogo de Aparcamientos -->
+                <div class="column">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Catálogo de la Zona</h2>
+                            <span class="subtitle">Aparcamientos disponibles</span>
+                        </div>
+                        <div id="catalogList" class="catalog-list">
+                            <p class="empty-text">Cargando catálogo...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Panel de Seguimiento Compartido -->
+                <div class="column">
+                    <div class="card panel-card">
+                        <div class="card-header">
+                            <h2>Panel de Seguimiento Compartido</h2>
+                            <span class="subtitle">Actualizaciones en tiempo real vía WebSocket</span>
+                        </div>
+                        <div id="trackedPanelList" class="tracked-list">
+                            <p class="empty-text">Ningún aparcamiento en seguimiento. Añada uno desde el catálogo para comenzar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
 </body>
 </html>
