@@ -6,6 +6,10 @@
 
     <display-name>Parking REST Service</display-name>
 
+    <listener>
+        <listener-class>aar.parking.rest.config.AppLifecycleListener</listener-class>
+    </listener>
+
     <!-- Jersey Servlet Container -->
     <servlet>
         <servlet-name>JerseyRESTService</servlet-name>
